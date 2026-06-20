@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<ruleset name="CBCM">
+  <description>PSR-12 + sanity checks</description>
+  <rule ref="PSR12">
+    <!-- Silence long-line warnings -->
+    <exclude name="Generic.Files.LineLength.TooLong" />
+  </rule>
+
+  <!-- real bug catchers -->
+  <rule ref="Generic.CodeAnalysis.AssignmentInCondition">
+    <type>error</type>
+  </rule>
+  <rule ref="Generic.CodeAnalysis.EmptyStatement" />
+  <rule ref="Generic.CodeAnalysis.UselessOverridingMethod" />
+
+  <!-- Suppress complexity-style sniffs analogous to PMD metrics -->
+  <rule ref="Generic.Metrics.CyclomaticComplexity">
+    <severity>0</severity>
+  </rule>
+  <rule ref="Generic.Metrics.NestingLevel">
+    <severity>0</severity>
+  </rule>
+
+  <!-- PHPCS has no ShortVariable rule; this is governed by PHPMD. -->
+
+  <!-- Additional rules/excludes can be added below -->
+</ruleset>
