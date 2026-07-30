@@ -1,10 +1,15 @@
 # Python 3 + Nginx Docker Image
 
-Custom Docker image for Python/FastAPI/Django development platform.
+Custom Docker image for Python development on Podium — FastAPI, Flask, Django, and plain Python.
 
 ## Stack
 - **Ubuntu Noble** (24.04 LTS)
-- **Python 3** with packages (fastapi, uvicorn, django, gunicorn, sqlalchemy, etc.)
+- **Python 3** with packages (fastapi, uvicorn, django, flask, gunicorn, sqlalchemy, etc.)
+
+  These are installed system-wide **on purpose**: Podium recreates project
+  containers from this image on every `podium up`, so anything pip installed
+  into a running container is lost. A framework missing from this list comes
+  back as a 502 after a restart. Add new frameworks here, not at runtime.
 - **Nginx** web server (reverse proxy to uvicorn)
 - **Supervisor** process manager
 

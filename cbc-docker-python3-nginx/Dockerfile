@@ -27,8 +27,12 @@ RUN apt-get -y install nginx
 # Clean up the package lists
 RUN apt-get clean && rm -rf /var/lib/apt/lists/*
 
-# Install Python packages system-wide
-RUN pip3 install --break-system-packages fastapi uvicorn django gunicorn python-dotenv sqlalchemy psycopg2-binary PyMySQL pymongo redis pymemcache
+# Install Python packages system-wide.
+# These must cover every framework Podium scaffolds, because project containers
+# are recreated from this image on each `podium up` — anything pip installed
+# into a running container's filesystem is lost, so a framework that isn't here
+# comes back to a 502 after a restart.
+RUN pip3 install --break-system-packages fastapi uvicorn django flask gunicorn python-dotenv sqlalchemy psycopg2-binary PyMySQL pymongo redis pymemcache
 
 # Copy Nginx configuration
 COPY nginx/site.conf /etc/nginx/sites-enabled/default
