@@ -32,6 +32,7 @@ RUN apt-get -y install \
     php-mysql \
     php-pgsql \
     php-redis \
+    php-sqlite3 \
     php-soap \
     php-yaml \
     php-imagick \

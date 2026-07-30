@@ -10,6 +10,13 @@ Custom Docker image for Podium PHP development platform.
 - **Composer** dependency manager
 - **WP-CLI** for WordPress projects
 
+## Database drivers
+
+PDO drivers for MySQL, PostgreSQL and **SQLite** are all compiled in, plus redis
+and mongodb. Podium projects can pick any of them with `--database` without
+touching the image — a driver missing here means `could not find driver` at
+migration time.
+
 ## Structure
 ```
 ├── composer/           # Composer installer script
